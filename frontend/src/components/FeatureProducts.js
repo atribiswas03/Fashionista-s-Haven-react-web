@@ -1,0 +1,178 @@
+import React, { useEffect, useState } from "react";
+import { useProductContext } from "../ProductDisplay/ProductContext";
+import styled from "styled-components";
+import Product from "./Product";
+
+const FeatureProducts = () => {
+  const { isLoading, featureProducts } = useProductContext();
+  const [shuffledProducts, setShuffledProducts] = useState([]);
+
+  const shuffleArray = (array) => {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  };
+
+  useEffect(() => {
+    if (featureProducts.length > 0) {
+      const shuffled = shuffleArray(featureProducts);
+      setShuffledProducts(shuffled.slice(0, 9)); // Get first 10 shuffled products
+    }
+  }, [featureProducts]);
+
+  if (isLoading) {
+    return <div> ......Loading </div>;
+  }
+
+  return (
+    <Wrapper className="section">
+      <div className="container">
+        <div class="neons col-12">
+          <h1>
+            <em>Our Best Selling Products</em>
+          </h1>
+        </div>
+        <div className="grid grid-three-column">
+          {shuffledProducts.map((curElem) => {
+            return <Product key={curElem.id} {...curElem} />;
+          })}
+        </div>
+      </div>
+    </Wrapper>
+  );
+};
+
+
+
+const Wrapper = styled.section`
+  padding: 1rem 0;
+  margin-top: -16ch;
+  background-color: ${({ theme }) => theme.colors.bg};
+
+  .container {
+    max-width: 120rem;
+  }
+  .neons {
+    text-align: left;
+    text-transform: uppercase;
+ }
+ 
+ .neons h1 {
+   font-size: 3rem;
+   margin-bottom: 5rem;
+   text-align: left;
+    font-weight: bold;
+   -webkit-animation: glow 2s ease-in-out infinite alternate;
+   -moz-animation: glow 2s ease-in-out infinite alternate;
+   animation: glow 2s ease-in-out infinite alternate;
+ }
+ 
+ @-webkit-keyframes glow {
+      from {
+       color: #fff;
+       text-shadow: 1px 1px 2px red, 0 0 1em blue, 0 0 0.2em blue;
+   }
+   
+   to {
+      color: black;
+     text-shadow: 0 0 20px #00fff2, 0 0 30px #00fff2, 0 0 40px #00fff2, 0 0 50px #00fff2, 0 0 60px #00fff2, 0 0 70px #00fff2, 0 0 80px #00fff2, 0 1 90px #00fff2;
+   }
+ }
+
+  
+
+  figure {
+    width: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s linear;
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      transition: all 0.2s linear;
+      cursor: pointer;
+    }
+    &:hover::after {
+      width: 100%;
+    }
+    &:hover img {
+      transform: scale(1.2);
+    }
+    img {
+      max-width: 90%;
+      margin-top: 1.5rem;
+      height: 20rem;
+      transition: all 0.2s linear;
+    }
+
+    .caption {
+      position: absolute;
+      top: 15%;
+      right: 10%;
+      text-transform: uppercase;
+      background-color: ${({ theme }) => theme.colors.bg};
+      color: ${({ theme }) => theme.colors.helper};
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 2rem;
+    }
+  }
+
+  .card {
+    background-color: #fff;
+    border-radius: 1rem;
+
+    .card-data {
+      padding: 0 2rem;
+    }
+
+    .card-data-flex {
+      margin: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h3 {
+      color: ${({ theme }) => theme.colors.text};
+      text-transform: capitalize;
+    }
+
+    .card-data--price {
+      color: ${({ theme }) => theme.colors.helper};
+    }
+
+    .btn {
+      margin: 2rem auto;
+      background-color: rgb(0 0 0 / 0%);
+      border: 0.1rem solid rgb(98 84 243);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      &:hover {
+        background-color: rgb(98 84 243);
+      }
+
+      &:hover a {
+        color: #fff;
+      }
+      a {
+        color: rgb(98 84 243);
+        font-size: 1.4rem;
+      }
+    }
+  }
+`;
+
+export default FeatureProducts;

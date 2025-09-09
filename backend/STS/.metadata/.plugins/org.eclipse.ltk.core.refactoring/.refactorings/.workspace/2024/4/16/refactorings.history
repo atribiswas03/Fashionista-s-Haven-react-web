@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename Java project &apos;ProductDB&apos; to &apos;FH_DB&apos;&#x0D;&#x0A;- Original element: &apos;ProductDB&apos;&#x0D;&#x0A;- Renamed element: &apos;ProductDB&apos;&#x0D;&#x0A;- Update references to refactored element" description="Rename Java project &apos;ProductDB&apos;" flags="7" id="org.eclipse.jdt.ui.rename.java.project" input="=ProductDB" name="FH_DB" references="true" stamp="1713418906115" version="1.0"/>
+</session>
